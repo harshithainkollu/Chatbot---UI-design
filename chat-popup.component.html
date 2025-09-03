@@ -1,0 +1,57 @@
+<div class="chat-popup">
+  <!-- Chat Body -->
+  <div class="chat-body">
+    <div *ngFor="let msg of messages" class="message-block">
+      
+      <!-- Bot Message -->
+      <ng-container *ngIf="msg.sender === 'bot'">
+        <div class="chat-header bot-header">
+          <img src="assets/img/Top icon.svg" alt="Yira AI" class="icon" />
+          <span class="title">Yira AI Assistant</span>
+        </div>
+        <div class="bot">
+          <p class="chat">{{ msg.text }}</p>
+        </div>
+      </ng-container>
+
+      <!-- User Message -->
+      <ng-container *ngIf="msg.sender === 'user'">
+        <div class="user">
+          <p class="chat">{{ msg.text }}</p>
+        </div>
+      </ng-container>
+
+    </div>
+
+    <!-- Typing Indicator -->
+    <ng-container *ngIf="isLoading">
+      <div class="chat-header bot-header">
+        <img src="assets/img/Top icon.svg" alt="Yira AI" class="icon" />
+        <span class="title">Yira AI Assistant</span>
+      </div>
+      <div class="bot typing-indicator">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- End Chat Button -->
+  <button class="end-chat" (click)="endChat()">End Chat</button>
+
+  <!-- Chat Footer -->
+  <div class="chat-footer">
+    <div class="input-wrapper">
+      <textarea
+        [(ngModel)]="userMessage"
+        (keydown)="handleKeydown($event)"
+        placeholder="Message..."
+        rows="1"
+      ></textarea>
+      <img src="assets/img/send-icon.svg" alt="Send" (click)="sendMessage()" />
+    </div>
+  </div>
+</div>
+
+
