@@ -1,0 +1,27 @@
+.chatbot-icon {
+  position:fixed;
+  top: 600px;
+  left: 1410px; 
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  z-index: 1002;
+  border-width: 1.56px;
+  border-radius: 156.25px;
+
+}
+
+.chatbot-icon img {
+  width: 90%;
+  height: 90%;
+}
+.chatbot-icon:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+
+
+
+

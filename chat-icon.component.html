@@ -1,0 +1,14 @@
+<!-- Chatbot Icon -->
+<!-- <div class="chatbot-icon" (click)="toggleChat()"> -->
+<div class="chatbot-icon position-fixed bottom-0 end-0 m-3"  (click)="toggleChat()">
+
+  <img src="assets/img/chatbot-icon.svg" alt="Chatbot" />
+</div>
+
+<!-- Floating Chat Popup -->
+<div class="chat-popup" *ngIf="isChatOpen">
+  <app-chat-popup (closeChat)="toggleChat()"></app-chat-popup>
+</div>
+
+
+
